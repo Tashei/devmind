@@ -10,3 +10,12 @@ class AIService:
             return response.message.content
         except Exception as e:
             raise Exception(f"AI service error: {e} ")
+    def chat(self, messages: list[dict]) -> str:
+        try:
+            response=ollama.chat(
+                model=settings.OLLAMA_MODEL,
+                messages=messages
+            )
+            return response.message.content
+        except Exception as e:
+            raise Exception(f"AI service error: {e} ")
